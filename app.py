@@ -5,7 +5,7 @@ from PIL import Image
 
 @st.cache_resource
 def load():
-    path = hf_hub_download('rudranshdewda/DlGenAIProject2026', 'unet-resnet34-posw_best.pt')
+    path = hf_hub_download('rudranshdewda/DlGenAIProject2026/', 'unet-resnet34-posw_best.pt')
     net = smp.Unet('resnet34', encoder_weights=None, classes=4)
     net.load_state_dict(torch.load(path, map_location='cpu'))
     return net.eval()
